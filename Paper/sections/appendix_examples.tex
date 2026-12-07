@@ -1,22 +1,19 @@
-% Beispiele für die üblichen Elemente im IEEE-Stil, angelehnt an das IEEE-Journal-Template
-% (bare_jrnl_new_sample4.tex). Dient als Vorlage: diesen Abschnitt durch die eigenen Abschnitte
-% ersetzen (als eigene Dateien unter sections/, in main.tex einbinden) und dann löschen.
+% Reference examples of common IEEE-style elements.
 
-\section{Examples of Common Elements}
-\label{sec:examples}
+\section*{Examples of Common Elements (Reference Only)}
 
-\TODO{Replace this section with your own sections.}
+\noindent This reference section demonstrates common IEEE-style elements. It is separate from the paper's main sections.
 
-\subsection{Sections and Subsections}
+\subsection*{Sections and Subsections}
 Primary headings use Roman numerals, secondary headings capital letters, and tertiary headings Arabic numerals. Refer to sections as Section~\ref{sec:introduction}.
 
-\subsubsection{Tertiary Heading}
+\subsubsection*{Tertiary Heading}
 Use tertiary headings sparingly in a six-page paper.
 
-\subsection{Citations}
+\subsection*{Citations}
 Cite with \verb|\cite{key}|, e.g., \cite{oxe2023}, and several references in one bracket as \cite{oxe2023,khazatsky2024droid}. All entries live in \texttt{refs.bib}. The reference list is generated in IEEE style, and only cited entries appear in it. Name authors in the text with ``et al.'' when a reference has three or more authors.
 
-\subsection{Lists}
+\subsection*{Lists}
 A bulleted list:
 \begin{itemize}
   \item first item;
@@ -28,7 +25,7 @@ A numbered list:
   \item second step.
 \end{enumerate}
 
-\subsection{Equations}
+\subsection*{Equations}
 Number display equations, punctuate them as part of the sentence, and refer to them as (\ref{eq:example}). A policy that predicts a chunk of $H$ actions from the observation $\mathbf{o}_t$ and the instruction $\ell$ can be written as
 \begin{equation}
   \mathbf{A}_t = \left[\mathbf{a}_t, \mathbf{a}_{t+1}, \dots, \mathbf{a}_{t+H-1}\right] \sim \pi_\theta\left(\cdot \mid \mathbf{o}_t, \ell\right).
@@ -41,7 +38,7 @@ Use \texttt{align} for multi-line equations, aligned at the relation sign:
 \end{align}
 Write units with \texttt{siunitx}, e.g., \SI{50}{\hertz} or \SI{0.5}{\meter\per\second}.
 
-\subsection{Figures}
+\subsection*{Figures}
 Place figure files in \texttt{figures/}, preferably as vector graphics (PDF), and refer to them as Fig.~\ref{fig:example}. Captions go below the figure. For a figure taken from a paper, state the source in the caption, e.g., ``Adapted from~\cite{oxe2023}.'' Plots made with Python use the shared style \texttt{figures/ieee.mplstyle}, which sets the body font (Times, \SI{10}{pt}), the column width, and the \texttt{tab20c} colors; \texttt{figures/example\_plot.py} creates Fig.~\ref{fig:example}.
 
 \begin{figure}[t]
@@ -66,12 +63,12 @@ Figures with several parts use \verb|\subfloat| and describe the parts in the ma
 % nächsten Seite. Deshalb im Quelltext etwas vor der Stelle einbinden, an der sie besprochen werden.
 \input{tables/example_wide}
 
-\subsection{Tables}
+\subsection*{Tables}
 Table captions use title case and go above the table. Table~\ref{tab:example_wide} spans both columns, Table~\ref{tab:example} one column. Each table lives in its own file in \texttt{tables/}.
 
 \input{tables/example}
 
-\subsection{Algorithms}
+\subsection*{Algorithms}
 Algorithms are numbered and have a short title, see Algorithm~\ref{alg:example}.
 
 \begin{algorithm}[t]
