@@ -1,4 +1,53 @@
 \section{Background}
 \label{sec:background}
 
+\subsection{From Vision-Language Models to Robotic Control}
+A Vision-Language-Action (VLA) model uses a multimodal transformer that has already been trained on large amounts of internet data. The VLA model then learns to combine visual information and natural-language instructions to generate movements for a robot.
+
+RT-2 introduced an important approach to this task. It converted continuous robot movements into discrete tokens, similar to words in a text sequence. This allowed a single transformer to learn from both internet data and robot demonstrations using the same training objective: predicting the next token. Later open-source models, such as OpenVLA, used this approach with larger datasets. According to secondary technical summaries, OpenVLA was trained on approximately 970,000 demonstrations from OXE. Other approaches, such as FAST, use a different method. They apply the Discrete Cosine Transform (DCT) to compress sequences of continuous robot movements into smaller sets of tokens. This makes action prediction more efficient.
+
+However, predicting robot movements one token at a time has limitations. It can be too slow for tasks that require fast and precise movements. Secondary engineering benchmarks report that autoregressive models such as $\pi_0$-FAST operate at approximately 1.3 Hz. This corresponds to roughly 750 milliseconds per action chunk on an RTX 4090. Experiments also show that $\pi_0$-FAST needs approximately twice as much time to complete manipulation tasks as controllers that directly predict continuous movements.
+
+To enable faster and smoother robot control, newer architectures use a different approach. For example, $\pi_0$ combines the pretrained VLM with an additional component called an action expert. This component uses flow matching or diffusion to generate continuous robot movements. Reported implementations achieve control frequencies of around 10 Hz.
+
+Recent surveys describe these architectures as different approaches along a continuous spectrum. At one end are models that generate robot movements as discrete tokens. At the other end are architectures that separate the two tasks: a slower system for semantic understanding and reasoning, and a faster system for generating physical movements.
+
+\subsection{Embodied Data Versus Web-Scale Semantic Knowledge}
+Robot demonstrations and large internet datasets contain different types of knowledge. Both are important for training generalizable VLA models, but they cannot replace each other.
+
+Internet data provide broad knowledge about objects, their properties, spatial relationships, and possible uses. They cover millions of different images and situations. This helps models recognize objects they have not seen before and understand their meaning. However, internet data do not provide direct information about physical interactions. They do not teach a robot how objects behave when touched, how much force is needed to move them, or how to respond to changes during physical interaction.
+
+Robot demonstrations provide exactly this type of information. They show how robots interact with real objects and environments. They also contain information about physical movements, camera perspectives, and the relationship between actions and their results. However, collecting robot data is expensive and time-consuming. Traditional datasets have also often focused on a limited number of laboratory environments, similar backgrounds, and frequently repeated tasks.
+
+Therefore, a generalizable VLA model needs to combine both types of data. It must use the broad knowledge from internet data while learning the physical skills provided by robot demonstrations. The challenge is to combine these sources without allowing one to negatively affect or limit the learning from the other.
+
+\subsection{A Taxonomy of Generalization in Robotic Manipulation}
+The term ``open-world generalization'' is often used to describe different abilities of a robot. However, these abilities involve different types of challenges and require different types of training data and model architectures.
+
+To evaluate generalization properly, it is therefore important to distinguish between six different dimensions of transfer. Table~\ref{tab:generalization-dimensions} summarizes these dimensions and describes the distribution shifts they represent.
+
+\begin{table}[t]
+\caption{Six dimensions of generalization in robotic manipulation and their descriptions.}
+\label{tab:generalization-dimensions}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Generalization axis} & \textbf{Description} \\
+\midrule
+\textbf{Object and distractor} & The robot encounters new objects, new object categories, or additional distracting objects in otherwise familiar environments. \\
+\textbf{Viewpoint and workspace} & Camera positions change, or objects appear at new 3D positions outside the usual tabletop workspace. \\
+\textbf{Scene and environment} & The robot must work in completely new rooms or buildings with different layouts and lighting conditions. \\
+\textbf{Instruction and semantic} & The robot receives new language instructions or commands that do not match its usual visual expectations. \\
+\textbf{Cross-embodiment} & The robot must transfer its skills to different robot arms, mobile robots, or even human hands. \\
+\textbf{Compositional and long-horizon} & The robot must perform new combinations of several steps or handle unfamiliar appliances and tasks that require multiple actions. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These six dimensions show that not all types of generalization are the same. For example, a dataset may help a robot handle different camera positions and unfamiliar environments while using the same robot arm. However, this does not automatically mean that the robot can transfer its skills to a different robot or combine several unfamiliar actions into a longer task.
+
+Therefore, improvements in one dimension of generalization should not automatically be interpreted as improvements in all other dimensions.
+
 \TODO{Introduce the concepts readers need for the paper, including VLA models, embodied robot data, pretrained vision-language knowledge, and the meaning of generalization in this context.}
