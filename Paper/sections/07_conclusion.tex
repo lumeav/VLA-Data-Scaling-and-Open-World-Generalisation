@@ -1,4 +1,16 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
+
+Answering the main research question—*which data help a VLA model generalize, and how can we prevent a VLM from losing its existing knowledge?*—requires considering both data selection and model training.
+
+First, a VLA model does not become generalizable simply by training on more robot demonstrations. What matters is combining different types of data in a way that matches the model's learning capacity. This includes different environments, camera viewpoints, and object positions, as demonstrated by DROID. It also includes data from different robot types and robots operating in multiple homes, as shown by OXE and the `ME` data subset of $\pi_{0.5}$. In addition, large internet datasets provide general knowledge about objects, their properties, and their relationships. This helps the model deal with unfamiliar objects and situations.
+
+Once a model has learned general knowledge from different robot types and developed a shared understanding of their movements, additional data can further improve its abilities. These include first-person videos of humans performing tasks and robot demonstrations with different levels of quality. Additional information about the demonstrations can also help the model understand which actions are more reliable and under which conditions they were performed.
+
+Second, preventing a VLM from losing its existing knowledge requires separating the learning of general knowledge from the learning of physical robot movements. One approach is to let the VLM learn robot actions through discrete action tokens while continuing to train it on VLM tasks. At the same time, unwanted gradients from the continuous action expert, which learns to generate physical movements using flow matching, can be blocked through so-called *stop-gradient boundaries*. This prevents the motor-control component from negatively influencing the knowledge stored in the VLM.
+
+Finally, achieving reliable robot performance in unfamiliar real-world environments requires more than simply collecting additional data. Future research must also develop standardized evaluation methods that test models across different robot types and environments. In addition, researchers should directly test whether a VLM still retains its original world knowledge after robot-specific training. These evaluations are just as important as increasing the size of robotic datasets.
+
+
 \TODO{Summarize the central findings and answer the paper's guiding question concisely.}
