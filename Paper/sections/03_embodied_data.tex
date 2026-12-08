@@ -1,4 +1,57 @@
 \section{Which Embodied Data Support Generalization?}
 \label{sec:embodied-data}
 
+In recent years, two major projects have played an important role in developing larger datasets for robot learning: Open X-Embodiment (OXE) and DROID. Both projects follow different approaches to collecting and organizing robot data.
+
+OXE combines existing datasets from different research institutions and different types of robots. In contrast, DROID collects new robot demonstrations using the same type of robot in many different real-world environments.
+
+Comparing these two projects helps explain why the number of robot demonstrations alone does not determine how well a model generalizes. Other factors, such as environmental diversity, differences between robot types, and the model's capacity to learn from the data, are equally important.
+
+\subsection{Open X-Embodiment: Combining Different Robots and the Importance of Model Capacity}
+
+Open X-Embodiment (OXE) was created by 21 research institutions and later received the ICRA 2024 Best Paper Award. The project combined 60 existing robot datasets into one standardized format called RLDS. At the time of its release, the dataset contained more than one million real-world robot trajectories. These covered 22 different robot types, 527 skills, and 160,266 tasks.
+
+Instead of developing separate models or special components for each robot type, the RT-X models (RT-1-X and RT-2-X) use a shared input and output format. The models receive a short sequence of RGB images from a workspace camera and a natural-language instruction. Based on this information, they generate a 7-degree-of-freedom (7-DoF) end-effector command. This command describes the robot's movement in space, its orientation, and the opening or closing of its gripper. It can also describe the speed of these movements.
+
+According to the official repository documentation, the released RT-1-X interface uses only one workspace camera. It does not use wrist cameras, sensors attached to the robot's hand, or depth information.
+
+However, a closer look at the dataset reveals three important limitations.
+
+First, the different robot types are not equally represented. The Franka robot accounts for the largest share of the trajectories. Second, although OXE includes 22 different robot types, these are mainly robotic arms. Mobile robots and legged robots are much less represented. Third, the dataset continued to grow during the project. As a result, the data mixture used in the original RT-X transfer experiments included only nine robot types instead of all 22.
+
+The experimental results also show that combining data from different robots does not always improve performance. The benefits depend on how much training data is already available for each robot.
+
+For four out of five smaller robot domains with only a limited number of their own demonstrations, RT-1-X achieved significantly better results than models trained only on data from the respective robot. This shows that robots with little training data can benefit greatly from learning together with other robot types.
+
+However, the results were different for larger datasets, such as Bridge and RT-1. In these cases, RT-1-X performed worse than both models trained on individual datasets and the original RT-1 model. This indicates that the model did not have enough capacity to learn effectively from the larger and more diverse data mixture. This problem is known as \emph{underfitting}.
+
+The performance improved when the researchers used RT-2-X, which has a much larger model capacity. Community summaries of the research report a comparison between models with 5 billion and 55 billion parameters. They also report that using shorter observation histories improved the generalization of the smaller 5-billion-parameter model. Exact success rates for individual domains could not be directly verified from the accessible primary HTML version of the ICRA paper and should therefore be checked against the original proceedings.
+
+Another important finding concerns the use of internet data during training. Earlier RT-2 experiments showed that combining robot data with web data during fine-tuning was important for preserving general knowledge and improving generalization. However, RT-2-X achieved similar results in the Emergent Skills and Generalization Evaluation, even when trained only on robotic data. The authors explained this result by pointing to the much greater diversity of robot data in OXE compared with datasets collected in individual laboratories.
+
+Overall, OXE shows that combining data from different robot types can improve learning, especially for robots with limited training data. It can also help models develop new skills and transfer knowledge between different robots. However, these benefits are not guaranteed. The model must have enough capacity to learn from the different data sources without underfitting.
+
+\subsection{DROID: Increasing Environmental and Viewpoint Diversity With One Robot Type}
+
+While OXE focuses mainly on combining different robot types and datasets, DROID (Distributed Robot Interaction Dataset) follows a different approach. Instead of collecting data with many different robots, DROID uses the same standardized robot setup in many different real-world environments.
+
+The main DROID dataset contains 76,000 successful robot demonstrations, corresponding to approximately 350 hours of interaction. These demonstrations were collected across 564 scenes, 52 buildings, and 86 tasks. Additional summaries of the research report that data collection took place over 12 months and involved 50 human operators. They also report that approximately 16,000 unsuccessful trajectories were released separately and are not included in the main count of 76,000 successful demonstrations.
+
+According to secondary hardware documentation, all collection locations used the same Franka Panda robot arm. The setup also included external ZED 2 stereo cameras, a ZED Mini camera attached to the robot's wrist, and an Oculus Quest 2 system for controlling the robot remotely (teleoperation).
+
+DROID was designed to collect data from different environments and camera perspectives. The researchers did not simply let operators repeat tasks under the same conditions. Instead, the data collection process actively introduced changes to the environment.
+
+According to secondary descriptions of the collection interface, operators received randomly selected tasks for different episodes. They were also regularly instructed to change the positions of external cameras or adjust the lighting conditions.
+
+The results show that DROID covers a much wider range of environments and viewpoints than many earlier robot manipulation datasets. Primary dataset analyses confirm that DROID contains approximately ten times more scenes per scene type than previous manipulation datasets. It also includes 1,417 different camera viewpoints. Furthermore, the robot interacts with objects across a wide range of 3D positions. The interactions are not limited to objects placed on a flat table directly in front of the robot.
+
+However, some definitions used in the dataset need to be understood correctly. According to secondary summaries, a ``scene'' in DROID refers to a substantial change in the robot's workspace. The 86 reported ``tasks'' do not represent 86 complete combinations of different objects and actions. Instead, they refer to 86 unique verbs extracted from the language instructions after removing duplicates.
+
+To investigate whether this environmental diversity actually improves robot performance, Khazatsky et al. evaluated diffusion policies on six different manipulation tasks. These included simple pick-and-place tasks, multi-step cooking tasks such as \emph{Cook Lentils}, and office tasks such as \emph{Clean up Desk}. The experiments took place across four different laboratory, office, and household environments.
+
+The researchers combined the training data in different ways. One approach used a mixture of 50\% demonstrations from the target environment and 50\% demonstrations from DROID. This combination achieved the best results. Compared with the next-best baseline, which also included a 50/50 mixture using OXE, it improved the absolute success rate by 22 percentage points in familiar environments (in-distribution) and 17 percentage points in unfamiliar environments (out-of-distribution). The out-of-distribution tests included visual distractors and previously unseen object instances.
+
+The researchers also investigated whether these improvements came from having more demonstrations or from having more diverse environments. According to secondary research summaries, they performed an additional experiment in which the total dataset size was kept constant at 7,362 demonstrations. They compared two data selection methods. The first selected demonstrations from the 20 scenes with the most available data. The second selected demonstrations randomly while maintaining a broad range of different scenes.
+
+This comparison makes it possible to examine the effect of environmental diversity without changing the total number of demonstrations. However, the exact numerical results of this experiment could not be verified in the accessible primary HTML version of the paper. Nevertheless, the experimental design directly addresses an important question: Does a robot learn more effectively from many demonstrations collected in a few environments, or from the same number of demonstrations collected across many different environments?
 \TODO{Compare the types and properties of embodied data that support generalization, drawing on datasets such as Open X-Embodiment and DROID. Discuss diversity, scale, embodiment, and limitations in evaluation.}
