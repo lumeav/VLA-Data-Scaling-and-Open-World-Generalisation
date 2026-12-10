@@ -1,6 +1,8 @@
 \section{Preserving Pretrained World Knowledge}
 \label{sec:pretrained-knowledge}
 
+While the preceding sections examined which training data improve VLA generalization, this section addresses how a VLA can acquire new robotic capabilities without losing the world knowledge of its pretrained VLM. 
+
 A robot may know how to pick up and place objects but still fail to sort waste because it does not know which materials belong in which container. A VLA should be able to draw on the knowledge of its pretrained VLM to make this decision. Yet training a VLM for robotic control can cause it to lose some of that knowledge. The challenge is to teach the model new skills without sacrificing its ability to generalize.
 
 \subsection{Gradient Interference and Catastrophic Forgetting}
@@ -19,7 +21,7 @@ During training, robot movements are represented in two ways. The VLM learns to 
 
 The experiments in~\cite{driess2025ki} show that blocking the expert's gradients improves instruction following even without additional vision-language data. However, including vision-language data also improves language following when the gradients are not blocked, and is particularly helpful when the robot is asked to manipulate unfamiliar objects. The two measures serve different purposes: gradient blocking protects the VLM from potentially harmful updates, while co-training reinforces its existing vision and language abilities. Knowledge Insulation alone cannot guarantee that no knowledge is lost, because predicting robot action tokens still changes the VLM. The combined training method also improves convergence: on the table-clearing task, the original $\pi_0$ model requires approximately 7.5 times as many training steps to reach similar performance.
 
-The later $\pi_{0.7}$ model~\cite{pi2026pi07} adopts Knowledge Insulation while extending the heterogeneous training approach of $\pi_{0.5}$. In addition to robot demonstrations, human videos and web data, it uses experience from autonomous robot execution, including unsuccessful attempts. Detailed language instructions, information about episode quality and images of intermediate goals help the model distinguish between different ways of performing a task. The resulting policy can combine familiar skills to operate previously unseen kitchen appliances and transfer laundry-folding skills to another robot. These findings connect the two central challenges of this survey: diverse data broaden the skills a model can learn, while Knowledge Insulation helps protect the pretrained VLM during that learning process. However, the $\pi_{0.7}$ study does not isolate the contribution of Knowledge Insulation to these results.
+Knowledge Insulation is also used in the more recent $\pi_0.7$ model [6].
 
 \subsection{Actions as Language}
 

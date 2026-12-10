@@ -1,4 +1,35 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\TODO{Synthesize the thematic findings: explain what they imply for data design, scaling, knowledge retention, and the reliability of open-world generalization claims. Address limitations and evaluation strength.}
+Training data should be selected according to the weaknesses of the policy, rather than dataset size alone. Table~\ref{tab:training-evaluation} links typical failures to possible interventions and suitable evaluations.
+
+\begin{table}[t]
+\caption{Training interventions and suitable evaluations for different VLA failure modes, based on the reviewed studies.}
+\label{tab:training-evaluation}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.25\columnwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.29\columnwidth}@{}}
+\toprule
+\textbf{Observed failure} & \textbf{Training intervention} & \textbf{Evaluation} \\
+\midrule
+Poor visual robustness & Diverse scenes, objects and viewpoints~\cite{khazatsky2024droid,lin2025scaling} & Unseen scenes, objects and camera poses \\
+\addlinespace[3pt]
+Poor skill transfer & Cross-embodiment data and human demonstrations~\cite{oxe2023,kareer2025h2r} & Skills absent from target-robot demonstrations \\
+\addlinespace[3pt]
+Weak instruction following & Web data and language annotations~\cite{pi2025pi05,lin2026cotraining} & Commands involving unfamiliar objects or concepts \\
+\addlinespace[3pt]
+Failure to combine skills & Subtask labels and detailed context~\cite{pi2025pi05,pi2026pi07} & New task combinations \\
+\addlinespace[3pt]
+Loss of pretrained abilities & Co-training, Knowledge Insulation or LoRA~\cite{lin2026cotraining,driess2025ki,hancock2026actions} & Vision-language tests before and after adaptation \\
+\addlinespace[3pt]
+Knowledge does not guide actions & Language-based action representation~\cite{hancock2026actions} & Knowledge-dependent actions with simple control~\cite{kachaev2026act2answer} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The data scaling results suggest that, once enough demonstrations have been collected for a given situation, increasing the diversity of scenes and objects is more effective than collecting further demonstrations of the same situation~\cite{lin2025scaling}. However, these scaling laws were established for individual manipulation tasks. How data quantity, diversity and model capacity interact in generalist VLAs remains an open question.
+
+These interventions are complementary, not interchangeable. OXE shows that transfer depends on model capacity, while human-to-robot transfer depends on prior robot experience. The results of $\pi_{0.7}$ further show that even lower-quality data can be useful when the model is given information about its quality.
+
+The studies use different models, datasets, tasks and success metrics, making direct comparisons difficult. Future experiments should compare training methods using the same pretrained VLM, robot data and comparable training budgets. Evaluating both knowledge retention and knowledge-dependent actions could then reveal when additional vision-language data is needed and when changes to training or action representation are sufficient.
