@@ -1,0 +1,26 @@
+\section{Data Scaling and Training Strategies}
+\label{sec:data-scaling}
+
+Increasing the amount of training data is not sufficient by itself. The preceding chapters show that robot demonstrations, human experience, internet knowledge, and vision-language supervision differ in what they teach. A useful training strategy must therefore relate the quantity and composition of data to model capacity, the learning objective, and the distribution encountered at deployment.
+
+\subsection{Scaling Behavior in Imitation Learning}
+
+\cite{lin2025scaling} studies how imitation-learning performance changes as the amount of data, model size, and task complexity vary. The central practical result is that scaling is data-dependent: simply reducing the demonstration count or adding more parameters does not guarantee a corresponding improvement in success. The useful unit of analysis is the fraction of the task distribution covered by the demonstrations, together with the model's ability to represent behaviors from that distribution.
+
+This distinction explains why two datasets of the same size can lead to different results. A collection with many demonstrations of a few repetitive motions may increase the number of trajectories without adding much new variation. A smaller collection that changes viewpoints, objects, environments, or task compositions can provide more independent examples of the decisions the policy must learn. Scaling laws are therefore descriptive of a particular model and data distribution, rather than a universal statement that more demonstrations always produce a proportional gain.
+
+\subsection{Co-training With Different Data Modalities}
+
+Scaling robot demonstrations also raises a representational problem. Robot data teach movement and instruction following, whereas text and vision examples teach semantic relationships that are not directly observable in a small set of trajectories. \cite{lin2026cotraining} provides a systematic comparison of co-training strategies for large behavior models and distinguishes adding a data source from choosing an effective objective for it.
+
+A key finding is that including vision and language data during adaptation can preserve capabilities that are weak or absent in robot-only training. This is important because a model can retain a high action success rate while becoming less sensitive to visual concepts or language changes. Co-training is consequently better evaluated as a balance between action quality and semantic retention than as a method that merely adds another loss term.
+
+The optimal mixture depends on the task and model. Vision supervision can improve object recognition and scene understanding, but it does not specify how a gripper should move around a particular object. Language supervision can reinforce instruction interpretation, yet it does not create physical interaction knowledge. Robot demonstrations remain necessary to connect either form of knowledge to control. The training strategy must therefore prevent either the robotic objective or the auxiliary objective from dominating the shared representations.
+
+\subsection{Data Mixtures as Hypotheses for Generalization}
+
+A training mixture should be interpreted as a hypothesis about a distribution shift. OXE data test cross-embodiment transfer, DROID data test environmental and viewpoint diversity, human demonstrations test transfer across agents, and VLM examples test whether semantic knowledge remains usable. Each source is strongest on a different generalization axis; a success under one mixture cannot automatically be generalized to all six axes introduced in Section~\ref{sec:background}.
+
+This perspective also motivates controlled data ablations. Holding the total amount of data constant, or matching model capacity and optimization settings, makes it possible to distinguish the effect of scale from the effect of diversity or modality. For example, adding web data should be tested on unfamiliar-object instructions and on conventional manipulation tasks, not only on an aggregate success score. Likewise, a human-data experiment should compare task coverage and robot pretraining rather than treating human demonstrations as a uniformly more valuable substitute for robot demonstrations.
+
+Overall, data scaling is most effective when it increases meaningful coverage of the deployment distribution and when training strategies preserve the complementary knowledge supplied by other modalities. The remaining chapters examine how heterogeneous mixtures can be implemented and how pretrained knowledge can be protected during action learning.
