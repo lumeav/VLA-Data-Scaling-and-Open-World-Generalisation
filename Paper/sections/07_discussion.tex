@@ -4,7 +4,7 @@
 Training data should be selected according to the weaknesses of the policy, rather than dataset size alone. Table~\ref{tab:training-evaluation} links typical failures to possible interventions and suitable evaluations.
 
 \begin{table}[t]
-\caption{Training interventions and suitable evaluations for different VLA failure modes, based on the reviewed studies.}
+\caption{Potential training interventions and evaluations for different VLA failure modes.}
 \label{tab:training-evaluation}
 \centering
 \footnotesize
@@ -21,7 +21,7 @@ Weak instruction following & Web data and language annotations~\cite{pi2025pi05,
 \addlinespace[3pt]
 Failure to combine skills & Subtask labels and detailed context~\cite{pi2025pi05,pi2026pi07} & New task combinations \\
 \addlinespace[3pt]
-Loss of pretrained abilities & Co-training, Knowledge Insulation or LoRA~\cite{lin2026cotraining,driess2025ki,hancock2026actions} & Vision-language tests before and after adaptation \\
+Loss of pretrained abilities & Vision-language co-training, gradient blocking or parameter-efficient adaptation~\cite{lin2026cotraining,driess2025ki,hancock2026actions} & Vision-language tests before and after adaptation \\
 \addlinespace[3pt]
 Knowledge does not guide actions & Language-based action representation~\cite{hancock2026actions} & Knowledge-dependent actions with simple control~\cite{kachaev2026act2answer} \\
 \bottomrule
