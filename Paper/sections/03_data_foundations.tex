@@ -24,13 +24,13 @@ Its collection protocol introduces variation in scenes, objects, camera viewpoin
 
 Table~\ref{tab:oxe_droid} summarizes the main differences between the two datasets.
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \caption{Comparison of Open X-Embodiment (OXE) and DROID.}
 \label{tab:oxe_droid}
-\small
+\footnotesize
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{@{}p{0.17\textwidth}XX@{}}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.24\columnwidth}XX@{}}
 \toprule
 \textbf{Dimension} &
 \textbf{Open X-Embodiment (OXE)} &
@@ -38,36 +38,36 @@ Table~\ref{tab:oxe_droid} summarizes the main differences between the two datase
 \midrule
 
 Dataset scale &
-1.4 million trajectories in the comparative analysis; the original OXE paper reports more than one million trajectories. &
-76,000 successful trajectories, corresponding to approximately 350 hours of interaction data. \\
+1.4 million trajectories in the comparative analysis &
+76,000 successful trajectories; ~350 hours of interaction data \\
 
 Tasks and scenes &
-217 tasks and 311 scenes in the comparative analysis. &
-86 tasks and 564 scenes. \\
+217 tasks; 311 scenes &
+86 tasks; 564 scenes \\
 
 Robot embodiments &
-22 different embodiments, including single-arm, bimanual, and quadruped robots. &
-One standardized robot type (Franka Emika Panda), replicated across 18 data collection setups. \\
+22 embodiments: single-arm, bimanual, and quadruped robots &
+One robot type: Franka Emika Panda; 18 data collection setups \\
 
 Data collection &
-Aggregation of 60 existing datasets from 34 robotic research laboratories. &
-Distributed human teleoperation across 13 institutions and 50 data collectors. \\
+60 existing datasets; 34 research laboratories &
+Human teleoperation; 13 institutions; 50 data collectors \\
 
 Main diversity focus &
-Variation in robot morphology, action spaces, tasks, and data sources. &
-Variation in real-world scenes, objects, camera viewpoints, and interaction locations. \\
+Robot morphology, action spaces, tasks, and data sources &
+Real-world scenes, objects, camera viewpoints, and interaction locations \\
 
 Main contribution &
-Enables cross-embodiment learning and transfer between different robots. &
-Provides broad environmental diversity for learning robust manipulation policies. \\
+Enables cross-embodiment learning and transfer &
+Provides environmental diversity for robust manipulation policies \\
 
 \bottomrule
 \end{tabularx}
 \vspace{1mm}
 
-\parbox{\textwidth}{\footnotesize
+\parbox{\columnwidth}{\scriptsize
 \textit{Note:} The trajectory, task, and scene counts for both datasets are taken from the comparative analysis in Khazatsky et al. \cite{khazatsky2024droid}. The original OXE paper reports more than one million trajectories and 22 embodiments. These figures should be interpreted according to the respective dataset versions and counting procedures.}
-\end{table*}
+\end{table}
 
 
 \subsection{Human-to-Robot Data Transfer}
