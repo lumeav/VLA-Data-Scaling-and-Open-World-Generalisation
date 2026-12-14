@@ -1,15 +1,15 @@
 \section{Background}
 \label{sec:background}
 
-This section introduces the fundamental concepts required to examine generalization and knowledge retention in VLA models. It first outlines the basic architecture and action representations of VLA models, followed by the different dimensions of generalization considered in this survey. Finally, it defines knowledge retention and utilization as two distinct aspects of preserving and applying pretrained knowledge during robotic adaptation.
+This section introduces the concepts required to examine generalization and knowledge retention in VLA models. It covers their basic architecture, the dimensions of generalization, and the preservation and utilization of pretrained knowledge.
 
 \subsection{Vision-Language-Action Models}
-Vision-Language-Action (VLA) models extend Vision-Language Models (VLMs) by connecting visual and language understanding with robotic actions. While VLMs process visual information and understand language, VLA models additionally use this information to generate actions for controlling robots. This allows robots to translate visual observations and natural language instructions into physical actions. An important part of VLA models is therefore the representation of actions and their integration into the model. Different approaches to action representation and tokenization are discussed in existing VLA surveys \cite{zhang2025survey,zhong2025survey}.
+Vision-Language-Action (VLA) models extend Vision-Language Models (VLMs) by connecting visual and language understanding with robotic action generation. While VLMs interpret visual information and language, VLA models additionally generate actions to control robots based on observations and natural language instructions. Action representation and integration are therefore central components of VLA architectures, with different approaches discussed in existing surveys \cite{zhang2025survey,zhong2025survey}.
 
 \subsection{Dimensions of Generalization}
-Generalization describes the ability of a model to apply learned capabilities to new and previously unseen situations. In robotics, this includes handling unfamiliar objects, environments, tasks, and instructions. Open-world generalization goes beyond performance on known training examples and focuses on the ability to operate in situations that may not be covered by the training data \cite{pi2025pi05}.
+Generalization describes the ability to transfer learned capabilities to previously unseen situations. In robotics, this includes changes in objects, viewpoints, environments, instructions, embodiments, and task compositions. Open-world generalization specifically addresses situations that may not be represented in the training data \cite{pi2025pi05}.
 
-To evaluate generalization properly, it is important to distinguish between different dimensions of transfer. Table~\ref{tab:generalization-dimensions} summarizes the 6 most important dimensions and describes the distribution shifts they represent.
+Table~\ref{tab:generalization-dimensions} summarizes six dimensions of generalization and the corresponding distribution shifts.
 
 \begin{table}[t]
 \caption{Six dimensions of generalization in robotic manipulation and their descriptions.}
@@ -21,16 +21,16 @@ To evaluate generalization properly, it is important to distinguish between diff
 \toprule
 \textbf{Generalization axis} & \textbf{Description} \\
 \midrule
-\textbf{Object and distractor} & The robot encounters new objects, new object categories, or additional distracting objects in otherwise familiar environments. \\
-\textbf{Viewpoint and workspace} & Camera positions change, or objects appear at new 3D positions outside the usual tabletop workspace. \\
-\textbf{Scene and environment} & The robot must work in completely new rooms or buildings with different layouts and lighting conditions. \\
-\textbf{Instruction and semantic} & The robot receives new language instructions or commands that do not match its usual visual expectations. \\
-\textbf{Cross-embodiment} & The robot must transfer its skills to different robot arms, mobile robots, or even human hands. \\
-\textbf{Compositional and long-horizon} & The robot must perform new combinations of several steps or handle unfamiliar appliances and tasks that require multiple actions. \\
+\textbf{Object and distractor} & New objects, object categories, or additional distractors in familiar environments. \\
+\textbf{Viewpoint and workspace} & Changed camera positions or object locations outside familiar workspaces. \\
+\textbf{Scene and environment} & Unseen rooms or buildings with different layouts and lighting conditions. \\
+\textbf{Instruction and semantic} & New language instructions or commands that differ from familiar visual expectations. \\
+\textbf{Cross-embodiment} & Transfer of skills to different robot arms, mobile robots, or human hands. \\
+\textbf{Compositional and long-horizon} & Unfamiliar combinations of multiple steps or tasks requiring extended sequences of actions. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 
 \subsection{Knowledge Retention}
-Knowledge retention describes the ability of a model to preserve previously learned knowledge while acquiring new capabilities. This is particularly important when pretrained VLMs are fine-tuned to perform robotic actions. During this process, models may lose existing language or world knowledge, a problem known as catastrophic forgetting. Recent research investigates methods to prevent this loss and evaluates how much common-sense and world knowledge remains in VLA models \cite{hancock2026actions,driess2025ki,kachaev2026act2answer}.
+Knowledge retention describes the ability to preserve pretrained knowledge while acquiring new capabilities. When VLMs are fine-tuned for robotic control, they may lose previously acquired visual, language, and common-sense knowledge, a phenomenon known as catastrophic forgetting. Knowledge utilization, in contrast, refers to the ability to apply retained knowledge during action generation. Preserving knowledge therefore does not necessarily ensure its effective use in robotic tasks. Recent research investigates methods to mitigate forgetting and evaluates the retention and utilization of pretrained knowledge in VLA models \cite{hancock2026actions,driess2025ki,kachaev2026act2answer}.
