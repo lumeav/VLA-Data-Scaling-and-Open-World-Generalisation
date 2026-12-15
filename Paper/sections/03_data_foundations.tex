@@ -5,7 +5,7 @@
 This section examines how embodiment diversity, environmental variation, and complementary data sources contribute to VLA generalization. Open X-Embodiment (OXE) \cite{oxe2023}, DROID \cite{khazatsky2024droid}, and human-to-robot transfer \cite{kareer2025h2r} illustrate different approaches to expanding the diversity of training data.
 
 \subsection{Large-Scale and Diverse Robot Demonstrations}
-The Open X-Embodiment (OXE) project combines existing robot datasets to increase the diversity of available demonstrations. It comprises more than one million real-world trajectories from 22 embodiments, including single-arm robots, bimanual systems, and quadrupeds. The dataset integrates 60 datasets from 34 research laboratories using the Reinforcement Learning Datasets (RLDS) format \cite{oxe2023}.
+The Open X-Embodiment (OXE) project combines existing robot datasets to increase embodiment diversity, integrating over one million real-world trajectories across 22 embodiments in the Reinforcement Learning Datasets (RLDS) format~\cite{oxe2023}.
 
 To investigate whether robots can benefit from demonstrations collected on other platforms, the authors trained two existing models, RT-1 and RT-2, on a shared mixture of robot data. The resulting models are called RT-1-X and RT-2-X. While RT-1-X was trained exclusively on robot data, RT-2-X additionally incorporates web-based vision-language data \cite{oxe2023}.
 
@@ -15,9 +15,7 @@ Despite its diversity, OXE remains unevenly distributed: Franka robots account f
 
 \subsection{In-the-Wild Data Collection}
 
-While OXE primarily increases embodiment diversity, DROID focuses on environmental diversity. It contains approximately 76,000 successful demonstration trajectories, corresponding to 350 hours of interaction data. The demonstrations cover 86 tasks and 564 scenes and were collected by 50 operators across 13 institutions over twelve months \cite{khazatsky2024droid}.
-
-DROID uses a standardized hardware platform based on the Franka Emika Panda robot arm, replicated across 18 data collection setups. Its collection protocol introduces variation in scenes, objects, camera viewpoints, and interaction locations \cite{khazatsky2024droid}.
+While OXE primarily increases embodiment diversity, DROID focuses on environmental variation over a twelve-month collection effort using a standardized Franka Emika Panda hardware setup. Its collection protocol introduces variation in scenes, objects, camera viewpoints, and interaction locations~\cite{khazatsky2024droid}.
 
 Experiments across six manipulation tasks (using a 50:50 batch mixture with target-task demonstrations) show that co-training with DROID improves policy success rates by 22 percentage points in-distribution and 17 percentage points out-of-distribution over the next-best alternative (in-domain training or OXE-based co-training)~\cite{khazatsky2024droid}. The authors further identify scene diversity as an important contributor to out-of-distribution generalization \cite{khazatsky2024droid}.
 
@@ -69,11 +67,7 @@ Generalization across real-world environments \\
 \vspace{1mm}
 
 \parbox{\columnwidth}{\scriptsize\raggedright
-\textit{Note:} Trajectory, task and scene counts follow the
-comparative analysis in Khazatsky et al.~\cite{khazatsky2024droid}.
-The original OXE paper~\cite{oxe2023} reports more than one
-million trajectories and 22 embodiments. Counts may differ
-across dataset versions and counting procedures.}
+\textit{Note:} Counts follow Khazatsky et al.~\cite{khazatsky2024droid}; the original OXE release~\cite{oxe2023} reports $>1$\,M trajectories across 22 embodiments, with differences reflecting dataset versions.}
 \end{table}
 
 
