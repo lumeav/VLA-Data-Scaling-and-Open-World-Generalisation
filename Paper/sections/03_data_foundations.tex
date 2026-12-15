@@ -5,7 +5,7 @@
 This section examines how embodiment diversity, environmental variation, and complementary data sources contribute to VLA generalization. Open X-Embodiment (OXE) \cite{oxe2023}, DROID \cite{khazatsky2024droid}, and human-to-robot transfer \cite{kareer2025h2r} illustrate different approaches to expanding the diversity of training data.
 
 \subsection{Large-Scale and Diverse Robot Demonstrations}
-The Open X-Embodiment (OXE) project combines existing robot datasets to increase the diversity of available demonstrations. It comprises more than one million real-world trajectories from 22 embodiments, including single-arm robots, bimanual systems, and quadrupeds. The dataset integrates 60 datasets from 34 research laboratories using the RLDS format \cite{oxe2023}.
+The Open X-Embodiment (OXE) project combines existing robot datasets to increase the diversity of available demonstrations. It comprises more than one million real-world trajectories from 22 embodiments, including single-arm robots, bimanual systems, and quadrupeds. The dataset integrates 60 datasets from 34 research laboratories using the Reinforcement Learning Datasets (RLDS) format \cite{oxe2023}.
 
 To investigate whether robots can benefit from demonstrations collected on other platforms, the authors trained two existing models, RT-1 and RT-2, on a shared mixture of robot data. The resulting models are called RT-1-X and RT-2-X. While RT-1-X was trained exclusively on robot data, RT-2-X additionally incorporates web-based vision-language data \cite{oxe2023}.
 
@@ -19,7 +19,7 @@ While OXE primarily increases embodiment diversity, DROID focuses on environment
 
 DROID uses a standardized hardware platform based on the Franka Emika Panda robot arm, replicated across 18 data collection setups. Its collection protocol introduces variation in scenes, objects, camera viewpoints, and interaction locations \cite{khazatsky2024droid}.
 
-Experiments show that co-training with DROID improves policy performance and robustness compared with in-domain training and OXE-based alternatives. The authors further identify scene diversity as an important contributor to out-of-distribution generalization \cite{khazatsky2024droid}.
+Experiments across six manipulation tasks (using a 50:50 batch mixture with target-task demonstrations) show that co-training with DROID improves policy success rates by 22 percentage points in-distribution and 17 percentage points out-of-distribution over the next-best alternative (in-domain training or OXE-based co-training)~\cite{khazatsky2024droid}. The authors further identify scene diversity as an important contributor to out-of-distribution generalization \cite{khazatsky2024droid}.
 
 Table~\ref{tab:oxe_droid} summarizes the main differences between the two datasets.
 
@@ -82,6 +82,6 @@ Human demonstrations provide an additional training source, as they can be colle
 
 Using the pretrained $\pi_{0.5}$ model, the authors treat humans as an additional embodiment. Egocentric videos are annotated with 3D hand tracking and natural language descriptions, and hand movements are converted into relative end-effector-like trajectories. During fine-tuning, human demonstrations are combined with related robot data in a 50:50 mixture \cite{kareer2025h2r}.
 
-Co-training with human data improves performance on several unseen tasks, including placing spice bottles in a rack (32\% to 71\%), organizing objects in an unseen bedroom (25\% to 50\%), and sorting kitchen items (53\% to 63\%). These improvements depend on the diversity of robot pretraining: models exposed to sufficiently diverse scenes, tasks, and embodiments benefit substantially more from human demonstrations. The authors attribute this transfer to increasingly embodiment-agnostic representations of human and robot interactions \cite{kareer2025h2r}.
+Relative to robot-only fine-tuning without human demonstrations, co-training with human data improves performance on several unseen tasks, including placing spice bottles in a rack (32\% to 71\%), organizing objects in an unseen bedroom (25\% to 50\%), and sorting kitchen items (53\% to 63\%). These improvements depend on the diversity of robot pretraining: models exposed to sufficiently diverse scenes, tasks, and embodiments benefit substantially more from human demonstrations. The authors attribute this transfer to increasingly embodiment-agnostic representations of human and robot interactions \cite{kareer2025h2r}.
 
-Overall, OXE increases embodiment diversity, DROID provides environmental variation, and human demonstrations introduce complementary interaction data. These sources illustrate different ways of expanding training data. However, their effectiveness also depends on data quantity, composition, and training strategy, which are examined in the following section.
+Overall, across the generalization dimensions in Table~\ref{tab:generalization-dimensions}, OXE and human demonstrations primarily support cross-embodiment transfer, whereas DROID emphasizes scene, viewpoint, and object-level variation. These sources illustrate different ways of expanding training data. However, their effectiveness also depends on data quantity, composition, and training strategy, which are examined in the following section.
