@@ -12,21 +12,34 @@ Generalization describes the ability to transfer learned capabilities to previou
 Table~\ref{tab:generalization-dimensions} summarizes six dimensions of generalization and the corresponding distribution shifts.
 
 \begin{table}[t]
-\caption{Six dimensions of generalization in robotic manipulation and their descriptions.}
+\caption{Six dimensions of generalization in robotic manipulation.}
 \label{tab:generalization-dimensions}
 \centering
 \footnotesize
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}X@{}}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}
+    >{\raggedright\arraybackslash}p{0.29\columnwidth}
+    >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Generalization axis} & \textbf{Description} \\
 \midrule
-\textbf{Object and distractor} & New objects, object categories, or additional distractors in familiar environments. \\
-\textbf{Viewpoint and workspace} & Changed camera positions or object locations outside familiar workspaces. \\
-\textbf{Scene and environment} & Unseen rooms or buildings with different layouts and lighting conditions. \\
-\textbf{Instruction and semantic} & New language instructions or commands that differ from familiar visual expectations. \\
-\textbf{Cross-embodiment} & Transfer of skills to different robot arms, mobile robots, or human hands. \\
-\textbf{Compositional and long-horizon} & Unfamiliar combinations of multiple steps or tasks requiring extended sequences of actions. \\
+\textbf{Object and distractor} &
+Unseen objects, categories or distractors in familiar environments. \\
+
+\textbf{Viewpoint and workspace} &
+New camera viewpoints or object positions outside familiar workspaces. \\
+
+\textbf{Scene and environment} &
+Unseen environments with different layouts or lighting conditions. \\
+
+\textbf{Instruction and semantic} &
+Unfamiliar instructions or commands requiring semantic knowledge. \\
+
+\textbf{Cross-embodiment} &
+Transfer of skills between robots or from humans to robots. \\
+
+\textbf{Compositional and long-horizon} &
+Novel combinations of learned skills or extended action sequences. \\
 \bottomrule
 \end{tabularx}
 \end{table}
