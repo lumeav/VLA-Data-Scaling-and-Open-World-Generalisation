@@ -2,7 +2,7 @@
 \section{Data Foundations for Generalizable VLA Models}
 \label{sec:data}
 
-This section examines how embodiment diversity, environmental variation, and complementary data sources contribute to VLA generalization. Open X-Embodiment (OXE)~\cite{oxe2023}, DROID~\cite{khazatsky2024droid}, and human-to-robot transfer~\cite{kareer2025h2r} illustrate different approaches to expanding the diversity of training data. Consistent with our focus on real-world transfer, Sections~\ref{sec:data}--\ref{sec:open-world-generalization} examine real-world robot trajectories, human demonstrations, and web vision-language data, leaving synthetic and simulation-generated training trajectories outside our scope.
+This section examines how embodiment diversity, environmental variation, and human demonstrations contribute to VLA generalization, focusing on real-world robot, human, and web data while leaving synthetic simulation data outside our scope~\cite{oxe2023,khazatsky2024droid,kareer2025h2r}.
 
 \subsection{Large-Scale and Diverse Robot Demonstrations}
 The Open X-Embodiment (OXE) project combines existing robot datasets to increase embodiment diversity, integrating over one million real-world trajectories across 22 embodiments in the Reinforcement Learning Datasets (RLDS) format~\cite{oxe2023}.
@@ -78,4 +78,4 @@ Using the pretrained $\pi_{0.5}$ model, the authors treat humans as an additiona
 
 Relative to robot-only fine-tuning without human demonstrations, co-training with human data improves performance on several unseen tasks, including placing spice bottles in a rack (32\% to 71\%), organizing objects in an unseen bedroom (25\% to 50\%), and sorting kitchen items (53\% to 63\%). These improvements depend on the diversity of robot pretraining: models exposed to sufficiently diverse scenes, tasks, and embodiments benefit substantially more from human demonstrations. The authors attribute this transfer to increasingly embodiment-agnostic representations of human and robot interactions \cite{kareer2025h2r}.
 
-Overall, across the generalization dimensions in Section~\ref{sec:generalization-dimensions}, OXE and human demonstrations primarily support cross-embodiment transfer, whereas DROID emphasizes scene, viewpoint, and object-level variation. These sources illustrate different ways of expanding training data. However, their effectiveness also depends on data quantity, composition, and training strategy, which are examined in the following section.
+Overall, across the dimensions in Section~\ref{sec:generalization-dimensions}, OXE and human demonstrations primarily support cross-embodiment transfer, whereas DROID emphasizes scene, viewpoint, and object-level variation.

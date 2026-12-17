@@ -1,7 +1,7 @@
 \section{Preserving Pretrained World Knowledge}
 \label{sec:pretrained-knowledge}
 
-A robot may know how to pick up and place objects but still fail to sort waste because it does not know which materials belong in which container. A VLA should be able to draw on the knowledge of its pretrained VLM to make this decision. Yet training a VLM for robotic control can cause it to lose some of that knowledge. The challenge is to teach the model new skills without sacrificing its ability to generalize.
+A robot may know how to pick and place objects yet fail to sort waste if it lacks knowledge of which materials belong in which container. A VLA should draw on its pretrained VLM for such decisions, yet robotic fine-tuning can erode that knowledge. The challenge is therefore to teach new skills without sacrificing generalization.
 
 \subsection{Gradient Interference and Catastrophic Forgetting}
 
@@ -19,9 +19,7 @@ During training, robot movements are represented in two ways so the VLM can adap
 
 The experiments in~\cite{driess2025ki} show that blocking gradients from the action expert improves instruction following even without additional vision-language data. However, vision-language co-training also improves instruction following when gradients are not blocked and is particularly helpful when manipulating unfamiliar objects. The two measures serve different purposes. Gradient blocking limits potentially harmful updates from the action expert, while co-training reinforces existing vision-language capabilities.
 
-The combined training approach also accelerates convergence. On table clearing, the original $\pi_0$ requires approximately 7.5 times as many training steps to achieve comparable average task completion~\cite{driess2025ki}.
-
-However, discrete action prediction still updates the VLM's weights. Furthermore, Driess et al.~\cite{driess2025ki} assess knowledge preservation primarily through robotic performance and instruction following, leaving the extent of knowledge retention on standalone vision-language benchmarks unclear.
+The combined approach also speeds up convergence: on table clearing, the original $\pi_0$ requires roughly 7.5 times as many training steps for comparable task completion~\cite{driess2025ki}. Still, discrete action prediction continues to update the VLM's weights, and Driess et al.~\cite{driess2025ki} assess knowledge preservation mainly via robotic performance and instruction following, leaving retention on standalone vision-language benchmarks unclear.
 
 \subsection{Actions as Language}
 
@@ -43,6 +41,4 @@ The results show that recognizing basic visual properties is generally easier fo
 
 To test whether the knowledge is still present inside the model, the authors probe individual network layers by training simple linear classifiers to predict the correct answer from each layer's internal representations. Across several architectures, answer-relevant information can often be decoded from intermediate VLM layers, even though it becomes harder to extract in later layers and action experts~\cite{kachaev2026act2answer}. Still, this probe has two limits: lower classifier accuracy does not prove that the knowledge was erased---it may simply be encoded nonlinearly---and successful decoding does not guarantee that the model actually uses that information when generating actions.
 
-Models trained on VQA data also tend to perform better on knowledge-dependent actions~\cite{kachaev2026act2answer}, consistent with the benefits of co-training observed in~\cite{lin2026cotraining}. However, Act2Answer does not directly evaluate Knowledge Insulation or VLM2VLA.
-
-Vision-language benchmarks and action-based evaluations therefore provide complementary evidence about knowledge retention and utilization. Act2Answer's simplified manipulation task reduces variation in motor difficulty, but its binary choices cannot establish whether the same knowledge guides complex, multi-step tasks. Reporting both the proportion of valid placements and the accuracy among them could further help distinguish movement errors from incorrect answer selection.
+Models trained on VQA data also tend to perform better on knowledge-dependent actions~\cite{kachaev2026act2answer}, consistent with the co-training gains in~\cite{lin2026cotraining}, though Act2Answer does not directly evaluate Knowledge Insulation or VLM2VLA. Overall, vision-language benchmarks and action-based evaluations offer complementary evidence: Act2Answer reduces variation in motor difficulty, yet its binary choices cannot test complex multi-step tasks, and reporting both valid placement rates and accuracy among valid placements would better separate motor errors from knowledge failures.

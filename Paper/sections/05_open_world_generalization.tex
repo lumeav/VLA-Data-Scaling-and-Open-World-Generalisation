@@ -1,7 +1,7 @@
 \section{Open-World Generalization}
 \label{sec:open-world-generalization}
 
-The preceding sections examined how the quantity, diversity and composition of training data affect robot learning. Open-world generalization goes beyond performing familiar skills in unfamiliar environments. It also involves following new instructions, transferring skills between embodiments and combining learned behaviors to solve new tasks.
+Building on these data and scaling effects, open-world generalization tests whether policies can follow novel instructions, transfer skills across embodiments, and execute multi-stage tasks in unseen real-world settings.
 
 OpenVLA~\cite{kim2024openvla} provides an open-source example of generalization fine-tuned solely on diverse robot data. It fine-tunes a pretrained 7-billion-parameter VLM on 970,000 Open X-Embodiment demonstrations without vision-language co-training, using discrete action tokenization to represent continuous movements with repurposed vocabulary tokens. Across 29 tasks on two robot platforms, OpenVLA outperforms the much larger 55-billion-parameter RT-2-X by 16.5 percentage points in average success rate. Whereas the OXE experiments in Section~\ref{sec:data} highlight the benefit of scaling parameters within a single model family, this comparison shows that model size alone is not decisive: architecture, data selection, and training strategy also play a major role.
 
