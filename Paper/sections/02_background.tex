@@ -6,7 +6,13 @@ This section introduces the concepts required to examine generalization and know
 \subsection{Vision-Language-Action Models}
 Vision-Language-Action (VLA) models extend Vision-Language Models (VLMs) by connecting visual and language understanding with robotic action generation. While VLMs interpret visual information and language, VLA models additionally generate actions to control robots based on observations and natural language instructions. Action representation and integration are therefore central components of VLA architectures, with different approaches discussed in existing surveys \cite{zhang2025survey,zhong2025survey}.
 
-In current architectures, actions are typically integrated through one of three paradigms: (i) discrete action tokenization, which repurposes VLM vocabulary tokens to represent binned robot actions (e.g., RT-2-X~\cite{oxe2023}, OpenVLA~\cite{kim2024openvla}); (ii) separate continuous action experts, such as diffusion or flow-matching heads conditioned on VLM representations (e.g., $\pi_0$~\cite{black2024pi0}, $\pi_{0.5}$~\cite{pi2025pi05}, and~\cite{lin2026cotraining}); and (iii) natural-language action representations, which express low-level commands directly as text (e.g., VLM2VLA~\cite{hancock2026actions}). Alongside VLM-based VLAs, this survey also considers non-VLM visuomotor policies—such as RT-1-X~\cite{oxe2023} and single-task Diffusion Policies~\cite{lin2025scaling}—as empirical baselines for data scaling and cross-embodiment transfer.
+Current architectures typically integrate actions through three main paradigms:
+\begin{itemize}
+\item \emph{Discrete action tokenization} repurposes VLM vocabulary tokens to represent binned robot actions (e.g., RT-2-X~\cite{oxe2023}, OpenVLA~\cite{kim2024openvla}).
+\item \emph{Continuous action experts} attach a separate module---such as a diffusion or flow-matching head---conditioned on VLM representations (e.g., $\pi_0$~\cite{black2024pi0}, $\pi_{0.5}$~\cite{pi2025pi05}, and~\cite{lin2026cotraining}).
+\item \emph{Natural-language action representations} express low-level commands directly as text (e.g., VLM2VLA~\cite{hancock2026actions}).
+\end{itemize}
+Alongside VLM-based VLAs, this survey also considers non-VLM visuomotor policies---such as RT-1-X~\cite{oxe2023} and single-task Diffusion Policies~\cite{lin2025scaling}---as empirical baselines for data scaling and cross-embodiment transfer.
 
 \subsection{Dimensions of Generalization}
 Generalization describes the ability to transfer learned capabilities to previously unseen situations, such as variations in objects, viewpoints, or environments. In contrast, open-world generalization goes beyond executing familiar skills in unfamiliar settings: it requires interpreting novel instructions, transferring skills across embodiments, and composing learned behaviors in unstructured real-world situations~\cite{pi2025pi05}.
