@@ -15,42 +15,18 @@ Current architectures typically integrate actions through three main paradigms:
 Alongside VLM-based VLAs, this survey also considers non-VLM visuomotor policies---such as RT-1-X~\cite{oxe2023} and single-task Diffusion Policies~\cite{lin2025scaling}---as empirical baselines for data scaling and cross-embodiment transfer.
 
 \subsection{Dimensions of Generalization}
+\label{sec:generalization-dimensions}
 Generalization describes the ability to transfer learned capabilities from familiar training conditions (in-distribution) to previously unseen situations (out-of-distribution), such as variations in objects, viewpoints, or environments. In contrast, open-world generalization goes beyond executing familiar skills in unfamiliar settings: it requires interpreting novel instructions, transferring skills across embodiments (different robot hardware platforms), and composing learned behaviors in unstructured real-world situations~\cite{pi2025pi05}.
 
-Table~\ref{tab:generalization-dimensions} summarizes six dimensions of generalization and the corresponding distribution shifts.
-
-\begin{table}[t]
-\caption{Six dimensions of generalization in robotic manipulation.}
-\label{tab:generalization-dimensions}
-\centering
-\footnotesize
-\renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\columnwidth}{@{}
-    >{\raggedright\arraybackslash}p{0.29\columnwidth}
-    >{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Generalization axis} & \textbf{Description} \\
-\midrule
-\textbf{Object and distractor} &
-Unseen objects, categories or distractors in familiar environments. \\
-
-\textbf{Viewpoint and workspace} &
-New camera viewpoints or object positions outside familiar workspaces. \\
-
-\textbf{Scene and environment} &
-Unseen environments with different layouts or lighting conditions. \\
-
-\textbf{Instruction and semantic} &
-Unfamiliar instructions or commands requiring semantic knowledge. \\
-
-\textbf{Cross-embodiment} &
-Transfer of skills between robots or from humans to robots. \\
-
-\textbf{Compositional and long-horizon} &
-Novel combinations of learned skills or extended action sequences. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Specifically, robotic manipulation involves six main dimensions of generalization and distribution shift:
+\begin{itemize}
+\item \emph{Object and distractor:} Unseen objects, categories, or distractors in familiar environments.
+\item \emph{Viewpoint and workspace:} New camera viewpoints or object positions outside familiar workspaces.
+\item \emph{Scene and environment:} Unseen environments with different layouts or lighting conditions.
+\item \emph{Instruction and semantic:} Unfamiliar instructions or commands requiring semantic knowledge.
+\item \emph{Cross-embodiment:} Transfer of skills between robots or from humans to robots.
+\item \emph{Compositional and long-horizon:} Novel combinations of learned skills or extended action sequences.
+\end{itemize}
 
 
 \subsection{Knowledge Retention}
