@@ -12,20 +12,20 @@ Current architectures typically integrate actions through three main paradigms:
 \item \emph{Continuous action experts} are separate modules, such as diffusion or flow-matching heads, that generate actions from VLM representations (e.g., $\pi_0$~\cite{black2024pi0}, $\pi_{0.5}$~\cite{pi2025pi05} and the Action Flow Transformer of Lin et al.~\cite{lin2026cotraining}).
 \item \emph{Natural-language action representations} express low-level commands directly as text (e.g., VLM2VLA~\cite{hancock2026actions}).
 \end{itemize}
-This survey also considers visuomotor policies without a pretrained VLM as empirical baselines for data scaling and cross-embodiment transfer. These include RT-1-X~\cite{oxe2023} and the single-task Diffusion Policies evaluated in~\cite{lin2025scaling}.
+This survey also considers vision-based policies without a pretrained VLM as empirical baselines for data scaling and cross-embodiment transfer. These include RT-1-X~\cite{oxe2023} and the single-task Diffusion Policies evaluated in~\cite{lin2025scaling}.
 
 \subsection{Dimensions of Generalization}
 \label{sec:generalization-dimensions}
-Generalization describes the ability to apply learned capabilities to new examples. Out-of-distribution tests introduce changes in objects, viewpoints or environments. In this survey, open-world generalization includes interpreting novel instructions, transferring skills across embodiments (different robot hardware platforms) and composing learned behaviors in unstructured real-world situations~\cite{pi2025pi05}.
+Generalization describes the ability to apply learned capabilities to new examples. Out-of-distribution tests introduce changes in objects, viewpoints or environments. In this survey, open-world generalization includes interpreting unseen instructions, transferring skills across embodiments (different robot hardware platforms) and composing learned behaviors in unstructured real-world situations~\cite{pi2025pi05}.
 
 To organize the empirical findings reviewed in this survey, we group robotic manipulation generalization into six distribution-shift dimensions~\cite{oxe2023,khazatsky2024droid,pi2025pi05,lin2025scaling,kareer2025h2r}:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \item \emph{Object and distractor:} Unseen objects, categories or distractors in familiar scenes.
 \item \emph{Viewpoint and workspace:} New camera views or object poses outside familiar workspaces.
 \item \emph{Scene and environment:} Unseen layouts, backgrounds or lighting conditions.
-\item \emph{Instruction and semantic:} Novel commands requiring semantic knowledge.
+\item \emph{Instruction and semantic:} New commands requiring semantic knowledge.
 \item \emph{Cross-embodiment:} Skill transfer across robots or from humans to robots.
-\item \emph{Compositional and long-horizon:} Novel skill combinations or extended action sequences.
+\item \emph{Compositional and long-horizon:} New skill combinations or extended action sequences.
 \end{itemize}
 
 

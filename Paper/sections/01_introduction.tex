@@ -4,7 +4,7 @@
 
 Vision-Language-Action (VLA) models combine visual perception, language understanding and robotic control to execute natural language instructions. By integrating these capabilities, they aim to perform a wide range of tasks without requiring separately trained policies for each task. However, reliable performance beyond training conditions remains a major challenge.
 
-A central requirement for practical robotic systems is generalization to unfamiliar objects, environments and instructions. Large, diverse robot datasets such as Open X-Embodiment and DROID provide an important foundation for transferring skills across tasks, robot platforms and real-world settings~\cite{oxe2023,khazatsky2024droid}.
+A central requirement for practical robotic systems is generalization to unfamiliar objects, environments and instructions. Large, diverse robot datasets such as Open X-Embodiment~\cite{oxe2023} and DROID~\cite{khazatsky2024droid} provide an important foundation for transferring skills across tasks, robot platforms and real-world settings.
 
 However, robotic fine-tuning can degrade the visual, semantic and common-sense knowledge of the underlying Vision-Language Model (VLM), a problem known as catastrophic forgetting~\cite{lin2026cotraining,hancock2026actions,kachaev2026act2answer}. Recent work therefore explores alternative action representations and training strategies to preserve knowledge~\cite{hancock2026actions,driess2025ki}, alongside evaluations testing whether retained knowledge actually guides robotic control~\cite{kachaev2026act2answer}. Preserving knowledge and using it during control are distinct challenges.
 

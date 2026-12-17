@@ -5,7 +5,7 @@
 Building on Section~\ref{sec:data}, we next examine how data quantity, diversity and composition govern generalization and knowledge retention.
 
 \subsection{Data Scaling Laws in Robotic Imitation Learning}
-Lin et al.~\cite{lin2025scaling} investigate how the number of training environments ($M$), objects ($N$) and demonstrations per environment-object pair ($K$) affects generalization in robotic imitation learning. Using human demonstrations collected with the existing Universal Manipulation Interface (UMI) setup, they train standard single-task Diffusion Policies on two manipulation tasks and evaluate their performance on unseen objects and environments~\cite{lin2025scaling}.
+Lin et al.~\cite{lin2025scaling} investigate how the number of training environments, objects and demonstrations per environment-object pair affects generalization in robotic imitation learning. Using human demonstrations collected with the existing Universal Manipulation Interface (UMI) setup, they train standard single-task Diffusion Policies on two manipulation tasks and evaluate their performance on unseen objects and environments~\cite{lin2025scaling}.
 
 Their results show that increasing environmental and object diversity improves generalization approximately following a power-law relationship, whereas additional demonstrations for already covered combinations yield diminishing returns. Based on these findings, the authors propose collecting data across 32 environment-object pairs with approximately 50 demonstrations per pair. This strategy achieves approximately 90\% success on unseen environments and objects in two additional tasks: towel folding and charger unplugging~\cite{lin2025scaling}.
 
