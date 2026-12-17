@@ -2,22 +2,22 @@
 \section{Data Foundations for Generalizable VLA Models}
 \label{sec:data}
 
-This section examines how embodiment diversity, environmental variation, and human demonstrations contribute to VLA generalization, focusing on real-world robot, human, and web data while leaving synthetic simulation data outside our scope~\cite{oxe2023,khazatsky2024droid,kareer2025h2r}.
+This section examines how embodiment diversity, environmental variation and human demonstrations contribute to VLA generalization, focusing on real-world robot, human and web data while leaving synthetic simulation data outside our scope~\cite{oxe2023,khazatsky2024droid,kareer2025h2r}.
 
 \subsection{Large-Scale and Diverse Robot Demonstrations}
 The Open X-Embodiment (OXE) project combines existing robot datasets to increase embodiment diversity, integrating over one million real-world trajectories across 22 embodiments in the Reinforcement Learning Datasets (RLDS) format~\cite{oxe2023}.
 
-To investigate whether robots can benefit from demonstrations collected on other platforms, the authors adapted two pre-existing policy architectures, RT-1 and RT-2, on a shared mixture of robot data. The resulting models are called RT-1-X and RT-2-X. While RT-1-X was trained exclusively on robot data, RT-2-X additionally incorporates web-based vision-language data \cite{oxe2023}.
+To investigate whether robots can benefit from demonstrations collected on other platforms, the authors adapted two pre-existing policy architectures, RT-1 and RT-2, on a shared mixture of robot data. The resulting models are called RT-1-X and RT-2-X. While RT-1-X was trained exclusively on robot data, RT-2-X additionally incorporates web-based vision-language data~\cite{oxe2023}.
 
-RT-1-X outperformed robot-specific policies in four out of five domains with limited training data. However, in a data-rich setting on the Google Robot, its success rate dropped from 92\% with robot-specific training to 73\%, whereas the larger RT-2-X achieved 91\%. Scaling RT-2-X from 5 to 55 billion parameters further raised its success rate from 14.5\% to 75.8\% on skills demonstrated only by other embodiments and absent from the target robot's training data. Together, these findings suggest that the benefits of diverse robot data depend on model capacity. In contrast, continued web-data co-training---jointly training on web vision-language data alongside robot demonstrations---provided no clear overall advantage over robot-only fine-tuning of the web-pretrained RT-2-X~\cite{oxe2023}.
+RT-1-X outperformed robot-specific policies in four out of five domains with limited training data. However, in a data-rich setting on the Google Robot, its success rate dropped from 92\% with robot-specific training to 73\%, whereas the larger RT-2-X achieved 91\%. Scaling RT-2-X from 5 to 55 billion parameters further raised its success rate from 14.5\% to 75.8\% on skills demonstrated only by other embodiments and absent from the target robot's training data. Together, these findings suggest that the benefits of diverse robot data depend on model capacity. In contrast, continuing to train on web-based vision-language data alongside robot demonstrations provided no clear overall advantage over robot-only fine-tuning of the web-pretrained RT-2-X~\cite{oxe2023}.
 
-Despite its diversity, OXE remains unevenly distributed: Franka robots account for the largest number of datasets and scenes, while pick-and-place operations dominate the recorded skills. Other behaviors, such as wiping and assembling, are less frequently represented \cite{oxe2023}. Thus, cross-embodiment data can improve transfer, but its benefits depend on both model capacity and training data distribution.
+Despite its diversity, OXE remains unevenly distributed: Franka robots account for the largest number of datasets and scenes, while pick-and-place operations dominate the recorded skills. Other behaviors, such as wiping and assembling, are less frequently represented~\cite{oxe2023}. Thus, cross-embodiment data can improve transfer, but its benefits depend on both model capacity and training data distribution.
 
 \subsection{In-the-Wild Data Collection}
 
-While OXE primarily expands embodiment diversity, DROID holds the robot hardware constant---using a standardized Franka Emika Panda setup---to focus on environmental variation~\cite{khazatsky2024droid}. Collected over twelve months across diverse real-world settings, its protocol varies scenes, objects, camera viewpoints, and interaction locations.
+While OXE primarily expands embodiment diversity, DROID uses a standardized Franka Emika Panda setup to hold the hardware constant and focus on environmental variation~\cite{khazatsky2024droid}. Over twelve months, operators varied scenes, objects, camera viewpoints and interaction locations.
 
-Across six manipulation tasks, co-training with DROID in a 50:50 batch mixture alongside target-task demonstrations improves success rates by 22 percentage points in-distribution and 17 percentage points out-of-distribution compared with the next-best alternative---either in-domain training or OXE-based co-training~\cite{khazatsky2024droid}. The authors further identify scene diversity as a key contributor to out-of-distribution generalization~\cite{khazatsky2024droid}.
+The authors compare co-training with DROID against in-domain training and OXE-based co-training. Across six manipulation tasks, mixing DROID and target-task demonstrations equally in each batch improves average success rates by 22 percentage points in-distribution and 17 percentage points out-of-distribution compared with the next-best alternative~\cite{khazatsky2024droid}. The authors further identify scene diversity as a key contributor to out-of-distribution generalization~\cite{khazatsky2024droid}.
 
 Table~\ref{tab:oxe_droid} summarizes the main differences between the two datasets.
 
@@ -67,15 +67,15 @@ Generalization across real-world environments \\
 \vspace{1mm}
 
 \parbox{\columnwidth}{\scriptsize\raggedright
-\textit{Note:} Counts follow Khazatsky et al.~\cite{khazatsky2024droid}; the original OXE release~\cite{oxe2023} reports $>1$\,M trajectories across 22 embodiments, with differences reflecting dataset versions.}
+\textit{Note:} Trajectory, task and scene counts follow Khazatsky et al.~\cite{khazatsky2024droid}. The OXE paper~\cite{oxe2023} reports over one million trajectories across 22 embodiments.}
 \end{table}
 
 
 \subsection{Human-to-Robot Data Transfer}
-Human demonstrations provide an additional training source, as they can be collected without requiring robot hardware. However, transferring human actions to robots is challenging because their embodiments and action spaces differ. Kareer et al. \cite{kareer2025h2r} investigate whether pretrained VLA models can learn robotic skills from human videos, including tasks not covered by robot demonstrations.
+Human demonstrations provide an additional training source, as they can be collected without requiring robot hardware. However, transferring human actions to robots is challenging because their embodiments and action spaces differ. Kareer et al.~\cite{kareer2025h2r} investigate whether pretrained VLA models can learn robotic skills from human videos, including tasks not covered by robot demonstrations.
 
-Using the pretrained $\pi_{0.5}$ model, the authors treat humans as an additional embodiment. Egocentric videos are annotated with 3D hand tracking and natural language descriptions, and hand movements are converted into relative end-effector-like trajectories. During fine-tuning, human demonstrations are combined with related robot data in a 50:50 mixture \cite{kareer2025h2r}.
+Using the pretrained $\pi_{0.5}$ model, the authors treat humans as an additional embodiment. Egocentric videos are annotated with 3D hand tracking and natural language descriptions, and hand movements are converted into relative end-effector-like trajectories. During fine-tuning, human demonstrations are combined with related robot data in a 50:50 mixture~\cite{kareer2025h2r}.
 
-Relative to robot-only fine-tuning without human demonstrations, co-training with human data improves performance on several unseen tasks, including placing spice bottles in a rack (32\% to 71\%), organizing objects in an unseen bedroom (25\% to 50\%), and sorting kitchen items (53\% to 63\%). These improvements depend on the diversity of robot pretraining: models exposed to sufficiently diverse scenes, tasks, and embodiments benefit substantially more from human demonstrations. The authors attribute this transfer to increasingly embodiment-agnostic representations of human and robot interactions \cite{kareer2025h2r}.
+Compared with robot-only fine-tuning, co-training with human data improves performance in new scenes or with new objects. Examples include placing spice bottles in a rack (32\% to 71\%), organizing objects in an unseen bedroom (25\% to 50\%) and sorting kitchen items (53\% to 63\%). These improvements depend on the diversity of robot pretraining: models exposed to sufficiently diverse scenes, tasks and embodiments benefit substantially more from human demonstrations. The authors attribute this transfer to increasingly embodiment-agnostic representations of human and robot interactions~\cite{kareer2025h2r}.
 
-Overall, across the dimensions in Section~\ref{sec:generalization-dimensions}, OXE and human demonstrations primarily support cross-embodiment transfer, whereas DROID emphasizes scene, viewpoint, and object-level variation.
+Overall, across the dimensions in Section~\ref{sec:generalization-dimensions}, OXE and human demonstrations primarily support cross-embodiment transfer, whereas DROID emphasizes scene, viewpoint and object-level variation.
