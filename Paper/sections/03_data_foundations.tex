@@ -15,9 +15,9 @@ Despite its diversity, OXE remains unevenly distributed: Franka robots account f
 
 \subsection{In-the-Wild Data Collection}
 
-While OXE primarily increases embodiment diversity, DROID focuses on environmental variation over a twelve-month collection effort using a standardized Franka Emika Panda hardware setup. Its collection protocol introduces variation in scenes, objects, camera viewpoints, and interaction locations~\cite{khazatsky2024droid}.
+While OXE primarily expands embodiment diversity, DROID holds the robot hardware constant---using a standardized Franka Emika Panda setup---to focus on environmental variation~\cite{khazatsky2024droid}. Collected over twelve months across diverse real-world settings, its protocol varies scenes, objects, camera viewpoints, and interaction locations.
 
-Experiments across six manipulation tasks (using a 50:50 batch mixture with target-task demonstrations) show that co-training with DROID improves policy success rates by 22 percentage points in-distribution and 17 percentage points out-of-distribution over the next-best alternative (in-domain training or OXE-based co-training)~\cite{khazatsky2024droid}. The authors further identify scene diversity as an important contributor to out-of-distribution generalization \cite{khazatsky2024droid}.
+Across six manipulation tasks, co-training with DROID in a 50:50 batch mixture alongside target-task demonstrations improves success rates by 22 percentage points in-distribution and 17 percentage points out-of-distribution compared with the next-best alternative---either in-domain training or OXE-based co-training~\cite{khazatsky2024droid}. The authors further identify scene diversity as a key contributor to out-of-distribution generalization~\cite{khazatsky2024droid}.
 
 Table~\ref{tab:oxe_droid} summarizes the main differences between the two datasets.
 
