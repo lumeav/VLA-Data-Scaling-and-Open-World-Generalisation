@@ -1,0 +1,184 @@
+% !TEX program = pdflatex
+% =====================================================================
+%  Review-Vorlage -- MSI-Seminar "Vision-Language-Action-Modelle in der
+%  Robotik", HTWG Konstanz, WS2026/27
+%
+%  So geht's:
+%   1. Kopfdaten unten im Block "AUSFUELLEN" eintragen.
+%   2. Bewertungen als Zahl eintragen (0 = noch nicht bewertet).
+%   3. Die grauen [Platzhalter] durch euren Text ersetzen.
+%   4. Vor der Abgabe \hinweisefalse setzen: die grauen Ausfuellhinweise
+%      verschwinden dann aus dem PDF.
+%   Abgabe als PDF bis Fr 08.01.2027.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm,top=1.8cm,bottom=2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{tabularx,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{htwg}{HTML}{009B91}
+\definecolor{hinweis}{gray}{0.45}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\titleformat{\section}{\large\bfseries\color{htwg}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{2pt}
+\renewcommand{\arraystretch}{1.3}
+
+% ---------------- Ausfuellhinweise ein/aus ----------------
+\newif\ifhinweise
+\hinweisetrue        % <- vor der Abgabe auf \hinweisefalse setzen
+\newcommand{\hinweis}[1]{\ifhinweise{\small\itshape\color{hinweis}#1\par}\fi}
+\newcommand{\PH}[1]{\leavevmode{\color{hinweis}[#1]}}
+
+% =====================================================================
+%  AUSFUELLEN
+% =====================================================================
+\newcommand{\ArbeitTitel}{\PH{Titel der begutachteten Ausarbeitung}}
+\newcommand{\ArbeitTeam}{\PH{Nr.}}
+\newcommand{\ArbeitLeitfrage}{\PH{Leitfrage der Arbeit, wie ihr sie verstanden habt}}
+\newcommand{\ReviewTeam}{\PH{Nr.}}
+\newcommand{\ReviewNamen}{\PH{Vorname Nachname, Vorname Nachname}}
+\newcommand{\ReviewDatum}{\PH{TT.MM.JJJJ}}
+
+% Teilbewertungen: 1 = schwach, 2 = ausreichend, 3 = gut, 4 = sehr gut
+\newcommand{\BLeitfrage}{0}
+\newcommand{\BEinordnung}{0}
+\newcommand{\BVorgehen}{0}
+\newcommand{\BWiedergabe}{0}
+\newcommand{\BEvaluation}{0}
+\newcommand{\BKontext}{0}
+\newcommand{\BKlarheit}{0}
+% Gesamtbewertung 1--5 und Sicherheit 1--5
+\newcommand{\BGesamt}{0}
+\newcommand{\BSicherheit}{0}
+% Erklaerungen: 1 = ja (angekreuzt), 0 = nein
+\newcommand{\EVertraulich}{0}
+\newcommand{\EEigenesUrteil}{0}
+% =====================================================================
+
+% Skala: \skala{gewaehlt}{max} -> Kaestchen 1..max, gewaehltes angekreuzt
+\newcommand{\skala}[2]{%
+  \foreach \k in {1,...,#2}{%
+    \ifnum\k=#1\relax\textcolor{htwg}{$\boxtimes$}\,\textbf{\k}\else$\square$\,\k\fi\hspace{0.7em}}}
+\newcommand{\kreuz}[1]{\ifnum#1=1\relax\textcolor{htwg}{$\boxtimes$}\else$\square$\fi}
+
+% nummerierte Listen fuer Schwaechen und Fragen
+\newlist{major}{enumerate}{1}\setlist[major]{label=\textbf{M\arabic*},leftmargin=2.2em}
+\newlist{minor}{enumerate}{1}\setlist[minor]{label=\textbf{m\arabic*},leftmargin=2.2em}
+\newlist{fragen}{enumerate}{1}\setlist[fragen]{label=\textbf{F\arabic*},leftmargin=2.2em}
+\setlist[itemize]{leftmargin=1.5em,itemsep=1pt}
+
+\begin{document}
+
+% ---------------- Titelband ----------------
+\noindent\begin{tikzpicture}
+  \fill[htwg] (0,0) rectangle (\textwidth,1.55);
+  \node[anchor=west,text=white,font=\LARGE\bfseries] at (0.35,0.98) {Review};
+  \node[anchor=west,text=white,font=\small] at (0.35,0.42)
+    {MSI-Seminar \textit{Vision-Language-Action-Modelle in der Robotik} $\cdot$ HTWG Konstanz $\cdot$ WS2026/27};
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash\bfseries}p{4.3cm}X}
+\rowcolor{htwg!10} Begutachtete Arbeit & \ArbeitTitel \\
+Team der Autor:innen & Team \ArbeitTeam \\
+\rowcolor{htwg!10} Leitfrage & \ArbeitLeitfrage \\
+Reviewer & Team \ReviewTeam: \ReviewNamen \\
+\rowcolor{htwg!10} Datum & \ReviewDatum \\
+\end{tabularx}
+
+\hinweis{Umfang: insgesamt etwa 2--3 Seiten. Konkret statt pauschal, immer mit Stelle (Abschnitt, Seite, Abbildung). Schreibt so, wie ihr selbst ein Review erhalten möchtet.}
+
+% =====================================================================
+\section{Zusammenfassung}
+\hinweis{3--5 Sätze in eigenen Worten: Leitfrage, behandelte Paper, Vorgehen, zentrale Schlussfolgerung. Keine Kritik und kein kopiertes Abstract. Die Autor:innen sollten der Zusammenfassung zustimmen können; sie zeigt ihnen, ob ihre Botschaft angekommen ist.}
+\PH{Zusammenfassung}
+
+% =====================================================================
+\section{Stärken}
+\hinweis{Was ist gut gelungen? Konkret benennen und kurz begründen.}
+\begin{itemize}
+  \item \PH{Stärke}
+  \item \PH{Stärke}
+\end{itemize}
+
+% =====================================================================
+\section{Schwächen (major)}
+\hinweis{Probleme, die die Aussage der Arbeit betreffen. Je Punkt: Stelle -- Problem -- Begründung -- Vorschlag zur Verbesserung.}
+\begin{major}
+  \item \PH{Stelle}: \PH{Problem und Begründung}. \textit{Vorschlag:} \PH{\dots}
+  \item \PH{Stelle}: \PH{Problem und Begründung}. \textit{Vorschlag:} \PH{\dots}
+\end{major}
+
+% =====================================================================
+\section{Schwächen (minor)}
+\hinweis{Darstellung, Struktur, Abbildungen, fehlende Quellen. Wichtig genug, um sie zu nennen, aber ohne Einfluss auf die Kernaussage.}
+\begin{minor}
+  \item \PH{Stelle}: \PH{Anmerkung}
+\end{minor}
+
+% =====================================================================
+\section{Fragen an die Autor:innen}
+\hinweis{Was muss geklärt werden, um die Arbeit zu bewerten? Idealerweise 3--5 Fragen. Markiert Fragen, deren Antwort eure Bewertung ändern könnte.}
+\begin{fragen}
+  \item \PH{Frage}
+  \item \PH{Frage}
+\end{fragen}
+
+% =====================================================================
+\section{Kleinigkeiten}
+\hinweis{Tippfehler, Formatierung, Zitierstil -- gesammelt als Liste.}
+\begin{itemize}
+  \item \PH{S.~x: \dots}
+\end{itemize}
+
+% =====================================================================
+\section{Bewertung}
+\hinweis{Teilbewertungen nach den Kriterien aus dem Seminar (Folie „Bewertung im Seminar“). 1 = schwach, 2 = ausreichend, 3 = gut, 4 = sehr gut.}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.6cm}>{\raggedright\arraybackslash}Xr}
+\rowcolor{htwg}\textcolor{white}{Kriterium} & \textcolor{white}{\textbf{Woran erkenne ich es?}} & \textcolor{white}{\textbf{Bewertung}}\\
+\rowcolor{htwg!10} Leitfrage  & Klar und eingegrenzt? Am Ende beantwortet? & \skala{\BLeitfrage}{4}\\
+Einordnung & Paper miteinander verglichen statt nacheinander nacherzählt? Eigenes Fazit? & \skala{\BEinordnung}{4}\\
+\rowcolor{htwg!10} Vorgehen   & Vergleichskriterien und Zusatzliteratur nachvollziehbar gewählt? & \skala{\BVorgehen}{4}\\
+Wiedergabe & Ansätze der Paper fachlich korrekt und präzise dargestellt? & \skala{\BWiedergabe}{4}\\
+\rowcolor{htwg!10} Evaluation & Versuche, Baselines, Simulation/Realität der Paper kritisch hinterfragt? & \skala{\BEvaluation}{4}\\
+Kontext    & Bezug zu Zusatzpapern und zu den Blöcken der anderen Teams? & \skala{\BKontext}{4}\\
+\rowcolor{htwg!10} Klarheit   & Struktur, Sprache, Abbildungen, Vergleichstabelle verständlich? & \skala{\BKlarheit}{4}\\
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Gesamtbewertung}\hfill\skala{\BGesamt}{5}\\
+{\small 1 = deutliche Ablehnung \;|\; 2 = Ablehnung \;|\; 3 = Grenzfall \;|\; 4 = Annahme \;|\; 5 = klare Annahme}
+
+\textbf{Begründung der Gesamtbewertung}\\
+\hinweis{2--3 Sätze: die wichtigsten Gründe für eure Bewertung, mit Verweis auf M1, M2, \dots}
+\PH{Begründung}
+
+\textbf{Was würde eure Bewertung ändern?}\\
+\hinweis{Welche Änderungen oder Antworten würden die Gesamtbewertung verbessern (oder verschlechtern)?}
+\PH{Kriterien}
+
+\textbf{Sicherheit der eigenen Einschätzung}\hfill\skala{\BSicherheit}{5}\\
+{\small 1 = fachfremd, Einschätzung unsicher \;|\; 3 = Thema in Grundzügen vertraut \;|\; 5 = sehr vertraut, sehr sicher}
+
+% =====================================================================
+\section{Erklärungen}
+\hinweis{Verdacht auf ungekennzeichnete Übernahmen oder andere Auffälligkeiten nicht hier eintragen, sondern direkt per E-Mail an die Betreuung.}
+\kreuz{\EVertraulich}\; Wir behandeln die begutachtete Arbeit vertraulich und geben ihre Inhalte nicht weiter.
+
+\kreuz{\EEigenesUrteil}\; Das Review gibt unsere eigene Einschätzung wieder; wir haben die Arbeit vollständig gelesen.
+
+\textbf{Genutzte KI-Hilfsmittel}\\
+\hinweis{Angeben, ob und wofür KI-Werkzeuge genutzt wurden (z.\,B. Sprachkorrektur, Übersetzung). Die begutachtete Arbeit darf nicht in KI-Werkzeuge hochgeladen werden.}
+\PH{keine / Werkzeug und Zweck}
+
+\end{document}
