@@ -102,7 +102,7 @@ Reviewer & Team \ReviewTeam: \ReviewNamen \\
 % =====================================================================
 \section{Zusammenfassung}
 \hinweis{3--5 Sätze in eigenen Worten: Leitfrage, behandelte Paper, Vorgehen, zentrale Schlussfolgerung. Keine Kritik und kein kopiertes Abstract. Die Autor:innen sollten der Zusammenfassung zustimmen können; sie zeigt ihnen, ob ihre Botschaft angekommen ist.}
-\PH{Zusammenfassung}
+Das Survey vergleicht verschiedene Ansätze, mit denen Vision-Language-Action-Modelle vor dem Handeln nachdenken, und arbeitet deren jeweilige Vor- und Nachteile heraus. Als Beispiele werden ECoT, Hi Robot und Gemini Robotics 1.5 betrachtet. Im Mittelpunkt stehen die Fragen, wann ein Modell erneut nachdenken sollte, welche Kosten damit verbunden sind, ob dafür ein separates Modell benötigt wird und ob das Nachdenken eher während des Trainings oder zur Inferenzzeit sinnvoll ist.
 
 % =====================================================================
 \section{Stärken}
@@ -125,7 +125,9 @@ Reviewer & Team \ReviewTeam: \ReviewNamen \\
 \hinweis{Darstellung, Struktur, Abbildungen, fehlende Quellen. Wichtig genug, um sie zu nennen, aber ohne Einfluss auf die Kernaussage.}
 \begin{minor}
   \item \PH{Backround/Abschnitt zu System 1 und System 2}: Die Einführung zu System 1 und System 2 fällt zu kurz aus und wird weiterhin auch nichtmehr im Paper als Fachbegriff aufgegriffen. Chain-of-Thought wird nicht ausreichend erklärt. Der Background ist da um Konzepte zu erklären, die im Paper verwendet werden. Daher sollte der Background diese wichtige Konzepte einmalig erklären und nicht nur kurz erwähnen. 
-  \item \PH{ APPROACHES TO REASONING AND HIERARCHY/Abschnitt b}: Im Abschnitt "B. Hierarchical Vision-Language-Action Models – Hi Robot": Es wird GR00T genannt, ohne dass dessen Einordnung oder der Mehrwert für die Argumentation deutlich wird. Die Nennung sollte daher besser in den bisherigen Vergleich eingeordnet oder gestrichen werden.
+  \item \PH{Introduction/Scope}:  CoT-VLA and GR00T N1 broaden the architectural
+comparison. Dieser Satz wirkt erstmal in Ordnung. Allerdings werden die beiden Modelle in allen weiteren Abschnitten immer nur in einzelnen Sätzen erwähnt um einen Vergleich zu haben. Die Abschnitte kommen immer sehr oberflächlich mitten in einem anderen Abschnitt, lenken vom Thema ab und bieten kaum Mehrwert. Die Modelle sollten entweder in einem eigenen Abschnitt behandelt werden oder gar nicht.
+  \item \PH{Background/Taxonomy}: Der Abschnitt sollte stärker auf die zugrunde liegenden Konzepte und Grundlagen eingehen, statt unmittelbar die einzelnen Modelle zu erklären. Die Modelle sollten als Beispiele dienen, anhand derer die Taxonomie veranschaulicht wird; derzeit stehen jedoch die Modellbeschreibungen im Vordergrund. Außerdem wird der Begriff „Bridge“ nirgends erläutert. Es ist später nicht klar, was damit gemeint ist und der Begriff sollte vermutlich schon im Backround erklärt werden. Es wäre auch möglich dies bei der ersten Erwähnung im Paper zu erklären.
 \end{minor}
 
 % =====================================================================
@@ -181,6 +183,6 @@ Kontext    & Bezug zu Zusatzpapern und zu den Blöcken der anderen Teams? & \ska
 
 \textbf{Genutzte KI-Hilfsmittel}\\
 \hinweis{Angeben, ob und wofür KI-Werkzeuge genutzt wurden (z.\,B. Sprachkorrektur, Übersetzung). Die begutachtete Arbeit darf nicht in KI-Werkzeuge hochgeladen werden.}
-\PH{keine / Werkzeug und Zweck}
+ChatGPT zur Umformulierung von Stichpunkten in lesbare Sätze.
 
 \end{document}
