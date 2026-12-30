@@ -46,7 +46,7 @@
 \newcommand{\ArbeitTeam}{4}
 \newcommand{\ArbeitLeitfrage}{\PH{Leitfrage der Arbeit, wie ihr sie verstanden habt}}
 \newcommand{\ReviewTeam}{3}
-\newcommand{\ReviewNamen}{Lukas Mertke, Maxime Riebschläger}
+\newcommand{\ReviewNamen}{}
 \newcommand{\ReviewDatum}{23.12.2026}
 
 % Teilbewertungen: 1 = schwach, 2 = ausreichend, 3 = gut, 4 = sehr gut
@@ -109,14 +109,14 @@ Das Survey vergleicht verschiedene Ansätze, mit denen Vision-Language-Action-Mo
 \hinweis{Was ist gut gelungen? Konkret benennen und kurz begründen.}
 \begin{itemize}
   \item Die Arbeit ist klar gegliedert: Die einzelnen Themenbereiche werden in eigenen Abschnitten behandelt und voneinander getrennt. 
-  \item \PH{Stärke}
+  \item Die Berücksichtigung der Reproduzierbarkeit der vorgestellten Ansätze ist positiv hervorzuheben. Die Verfügbarkeit von Code, Modellgewichten und Annotationen ist ein relevanter Aspekt für die praktische Einordnung wissenschaftlicher Ergebnisse.
 \end{itemize}
 
 % =====================================================================
 \section{Schwächen (major)}
 \hinweis{Probleme, die die Aussage der Arbeit betreffen. Je Punkt: Stelle -- Problem -- Begründung -- Vorschlag zur Verbesserung.}
 \begin{major}
-  \item \PH{Stelle}: \PH{Problem und Begründung}. \textit{Vorschlag:} \PH{\dots}
+  \item \PH{Introduction und Background}: \PH{Bereits in der Einleitung wird mehrfach der Begriff „Reasoning Trace“ verwendet, ohne dass ausreichend erklärt wird, was darunter zu verstehen ist. Da dieses Konzept für das Verständnis der vorgestellten Ansätze von zentraler Bedeutung ist, erschwert die fehlende Einführung das Nachvollziehen der weiteren Argumentation erheblich. Insbesondere für Leser, die mit VLAs vertraut sind, sich jedoch bisher wenig mit Reasoning beschäftigt haben, entsteht dadurch eine unnötige Einstiegshürde.}. \textit{Vorschlag:} \PH{Den Begriff bereits bei der ersten Verwendung kurz definieren und im Background anhand eines konkreten Beispiels aus der Robotik veranschaulichen. Dabei könnte beispielsweise gezeigt werden, wie sich eine Aufgabenstellung, ein Reasoning Trace und die daraus resultierende Aktion voneinander unterscheiden.}
   \item \PH{Stelle}: \PH{Problem und Begründung}. \textit{Vorschlag:} \PH{\dots}
 \end{major}
 
@@ -128,6 +128,8 @@ Das Survey vergleicht verschiedene Ansätze, mit denen Vision-Language-Action-Mo
   \item \PH{Introduction/Scope}:  CoT-VLA and GR00T N1 broaden the architectural
 comparison. Dieser Satz wirkt erstmal in Ordnung. Allerdings werden die beiden Modelle in allen weiteren Abschnitten immer nur in einzelnen Sätzen erwähnt um einen Vergleich zu haben. Die Abschnitte kommen immer sehr oberflächlich mitten in einem anderen Abschnitt, lenken vom Thema ab und bieten kaum Mehrwert. Die Modelle sollten entweder in einem eigenen Abschnitt behandelt werden oder gar nicht.
   \item \PH{Background/Taxonomy}: Der Abschnitt sollte stärker auf die zugrunde liegenden Konzepte und Grundlagen eingehen, statt unmittelbar die einzelnen Modelle zu erklären. Die Modelle sollten als Beispiele dienen, anhand derer die Taxonomie veranschaulicht wird; derzeit stehen jedoch die Modellbeschreibungen im Vordergrund. Außerdem wird der Begriff „Bridge“ nirgends erläutert. Es ist später nicht klar, was damit gemeint ist und der Begriff sollte vermutlich schon im Backround erklärt werden. Es wäre auch möglich dies bei der ersten Erwähnung im Paper zu erklären.
+  \item \PH{Abschnitt V.A}:Der Abschnitt enthält zahlreiche Informationen zu den einzelnen Ansätzen und deren Reproduzierbarkeit, die überwiegend im Fließtext dargestellt werden. Dadurch ist ein direkter Vergleich der Modelle erschwert. \textit{Vorschlag:} \PH{Eine ergänzende Tabelle könnte die Verfügbarkeit von Code, Modellgewichten, Trainingsdaten und Annotationen sowie weitere Voraussetzungen für die Reproduktion übersichtlich gegenüberstellen.}
+  \item \PH{Abschnitte II und V}:  An mehreren Stellen werden technische Begriffe wie „task decomposition“ oder „privileged simulator state“ verwendet, ohne deren Bedeutung im jeweiligen Kontext ausreichend zu erläutern. Insbesondere bei letzterem bleibt für Leser unklar, auf welche zusätzlichen Informationen der Detektor zugreifen konnte und welche Auswirkungen dies auf die Übertragbarkeit der Ergebnisse auf reale Roboter hat.
 \end{minor}
 
 % =====================================================================
@@ -142,6 +144,8 @@ comparison. Dieser Satz wirkt erstmal in Ordnung. Allerdings werden die beiden M
 \section{Kleinigkeiten}
 \hinweis{Tippfehler, Formatierung, Zitierstil -- gesammelt als Liste.}
 \begin{itemize}
+  \item \PH{Introduction: Quellenangaben für CoT-VLA und GR00T N1 bei deren erster Erwähnung ergänzen.}
+  \item \PH{S.~x: \dots}
   \item \PH{S.~x: \dots}
 \end{itemize}
 
