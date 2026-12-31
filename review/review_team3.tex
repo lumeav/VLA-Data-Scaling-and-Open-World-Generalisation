@@ -109,6 +109,7 @@ Das Survey vergleicht verschiedene Ansätze, mit denen Vision-Language-Action-Mo
 \hinweis{Was ist gut gelungen? Konkret benennen und kurz begründen.}
 \begin{itemize}
   \item Die Arbeit ist klar gegliedert: Die einzelnen Themenbereiche werden in eigenen Abschnitten behandelt und voneinander getrennt. 
+  \item Der Großteil des Surveys konzetriert sich auf den Vergleich der vorgestellten Ansätze. Die Autor:innen haben die Paper nicht nur nacheinander zusammengefasst, sondern die Gemeinsamkeiten und Unterschiede herausgearbeitet und in einem eigenen Abschnitt zusammengefasst. In den weiteren Abschnitte konzentrieren sich stark auf die Beanwortung der Leitfragen und die Bewertung der vorgestellten Ansätze, was es zu einem Survey macht, und nicht nur zu einer Zusammenfassung der bisherigen Arbeiten.
   \item Die Berücksichtigung der Reproduzierbarkeit der vorgestellten Ansätze ist positiv hervorzuheben. Die Verfügbarkeit von Code, Modellgewichten und Annotationen ist ein relevanter Aspekt für die praktische Einordnung wissenschaftlicher Ergebnisse.
 \end{itemize}
 
@@ -127,6 +128,7 @@ Das Survey vergleicht verschiedene Ansätze, mit denen Vision-Language-Action-Mo
   \item \PH{Backround/Abschnitt zu System 1 und System 2}: Die Einführung zu System 1 und System 2 fällt zu kurz aus und wird weiterhin auch nichtmehr im Paper als Fachbegriff aufgegriffen. Chain-of-Thought wird nicht ausreichend erklärt. Der Background ist da um Konzepte zu erklären, die im Paper verwendet werden. Daher sollte der Background diese wichtige Konzepte einmalig erklären und nicht nur kurz erwähnen. 
   \item \PH{Introduction/Scope}:  CoT-VLA and GR00T N1 broaden the architectural
 comparison. Dieser Satz wirkt erstmal in Ordnung. Allerdings werden die beiden Modelle in allen weiteren Abschnitten immer nur in einzelnen Sätzen erwähnt um einen Vergleich zu haben. Die Abschnitte kommen immer sehr oberflächlich mitten in einem anderen Abschnitt, lenken vom Thema ab und bieten kaum Mehrwert. Die Modelle sollten entweder in einem eigenen Abschnitt behandelt werden oder gar nicht.
+  \item \PH{Introduction}: Nachdem das Problem erklärt ist, wird auf den Aufbau des Papers eingegangen. Es werden mehrere Sections und deren Inhalt beschrieben, nur um dann plötzlich zu Ergebnissen und Feststellungen zu gelangen, welche sich teilweise auch doppeln. Hier wäre es sinnvoller, die Ergebnisse mit in den Aufbau des Papers einzubinden.
   \item \PH{Background/Taxonomy}: Der Abschnitt sollte stärker auf die zugrunde liegenden Konzepte und Grundlagen eingehen, statt unmittelbar die einzelnen Modelle zu erklären. Die Modelle sollten als Beispiele dienen, anhand derer die Taxonomie veranschaulicht wird; derzeit stehen jedoch die Modellbeschreibungen im Vordergrund. Außerdem wird der Begriff „Bridge“ nirgends erläutert. Es ist später nicht klar, was damit gemeint ist und der Begriff sollte vermutlich schon im Backround erklärt werden. Es wäre auch möglich dies bei der ersten Erwähnung im Paper zu erklären.
   \item \PH{Abschnitt V.A}:Der Abschnitt enthält zahlreiche Informationen zu den einzelnen Ansätzen und deren Reproduzierbarkeit, die überwiegend im Fließtext dargestellt werden. Dadurch ist ein direkter Vergleich der Modelle erschwert. \textit{Vorschlag:} \PH{Eine ergänzende Tabelle könnte die Verfügbarkeit von Code, Modellgewichten, Trainingsdaten und Annotationen sowie weitere Voraussetzungen für die Reproduktion übersichtlich gegenüberstellen.}
   \item \PH{Abschnitte II und V}:  An mehreren Stellen werden technische Begriffe wie „task decomposition“ oder „privileged simulator state“ verwendet, ohne deren Bedeutung im jeweiligen Kontext ausreichend zu erläutern. Insbesondere bei letzterem bleibt für Leser unklar, auf welche zusätzlichen Informationen der Detektor zugreifen konnte und welche Auswirkungen dies auf die Übertragbarkeit der Ergebnisse auf reale Roboter hat.
@@ -169,11 +171,11 @@ Kontext    & Bezug zu Zusatzpapern und zu den Blöcken der anderen Teams? & \ska
 
 \textbf{Begründung der Gesamtbewertung}\\
 \hinweis{2--3 Sätze: die wichtigsten Gründe für eure Bewertung, mit Verweis auf M1, M2, \dots}
-\PH{Begründung}
+Die Stuktur der Arbeit ist klar und gut aufgebaut. Die Leitfrage wird beantwortet und die vorgestellten Ansätze werden auch miteinander verglichen und nicht nur aufgelistet. Einzelne Sätze wirken fehl am Platz und liefern keinen Mehrwert, sonder erschweren das Lesen. Die Einführung neuer Begriffe und Konzepte sollte nochmal überarbeitet werden, um das Verständnis der Arbeit zu erleichtern.
 
 \textbf{Was würde eure Bewertung ändern?}\\
 \hinweis{Welche Änderungen oder Antworten würden die Gesamtbewertung verbessern (oder verschlechtern)?}
-\PH{Kriterien}
+Roter Faden und klarere Satzkonstruktionen innerhalb der einzelnen Abschnitte. Erklärungen bei Einführungen neuer Begriffe und Konzepte, welche wichtig für das Verständnis der Arbeit sind. 
 
 \textbf{Sicherheit der eigenen Einschätzung}\hfill\skala{\BSicherheit}{5}\\
 {\small 1 = fachfremd, Einschätzung unsicher \;|\; 3 = Thema in Grundzügen vertraut \;|\; 5 = sehr vertraut, sehr sicher}
